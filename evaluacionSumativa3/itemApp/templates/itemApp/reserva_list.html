@@ -1,0 +1,43 @@
+{% extends "itemApp/base.html" %}
+{% block title %}Listado de Reservas{% endblock %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h5 class="card-title mb-3">Reservas</h5>
+
+    {% if reservas %}
+      <div class="table-responsive">
+        <table class="table table-sm align-middle">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Correo</th>
+              <th>Fecha</th>
+              <th>Hora</th>
+              <th>Personas</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+          {% for r in reservas %}
+            <tr>
+              <td>{{ r.nombre }}</td>
+              <td>{{ r.correo }}</td>
+              <td>{{ r.fecha }}</td>
+              <td>{{ r.hora }}</td>
+              <td>{{ r.personas }}</td>
+              <td class="text-end">
+                <a class="btn btn-sm btn-outline-primary" href="{% url 'reserva_update' r.pk %}">Editar</a>
+                <a class="btn btn-sm btn-outline-danger" href="{% url 'reserva_delete' r.pk %}">Eliminar</a>
+              </td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <div class="alert alert-info mb-0">No hay reservas aún.</div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
